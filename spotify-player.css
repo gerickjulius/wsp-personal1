@@ -1,0 +1,501 @@
+/* ==========================================================================
+   SPOTIFY FLOATING MUSIC PLAYER STYLES (Official Spotify Embed Widget Format)
+   ========================================================================== */
+
+#spotify-player-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Card Container */
+#spotify-player-card {
+  background: rgba(11, 15, 26, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 20px;
+  padding: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(201, 162, 75, 0.1);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, visibility 0.35s;
+}
+
+#spotify-player-card.collapsed {
+  transform: translateY(120%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+html[data-theme='light'] #spotify-player-card {
+  background: rgba(247, 244, 236, 0.97);
+  border-color: rgba(176, 141, 62, 0.35);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.2);
+}
+
+/* Player Header */
+.sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.15);
+}
+
+.sp-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-brand-icon {
+  color: #1DB954; /* Spotify Green */
+  display: flex;
+  align-items: center;
+}
+
+.sp-brand-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #C9A24B;
+}
+
+.sp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-admin-link {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(237, 234, 224, 0.7);
+  background: rgba(201, 162, 75, 0.12);
+  border: 1px solid rgba(201, 162, 75, 0.25);
+  border-radius: 99px;
+  padding: 4px 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.sp-admin-link:hover {
+  background: rgba(201, 162, 75, 0.25);
+  color: #C9A24B;
+  border-color: #C9A24B;
+}
+
+html[data-theme='light'] .sp-admin-link {
+  color: #1B2338;
+}
+
+/* Embed Container */
+.sp-embed-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 12px;
+  height: 152px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.sp-embed-iframe {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  display: block;
+}
+
+/* Premium Full Song Info Banner */
+.sp-premium-notice {
+  font-size: 10px;
+  color: rgba(237, 234, 224, 0.6);
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.sp-premium-notice a {
+  color: #1DB954;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sp-premium-notice a:hover {
+  text-decoration: underline;
+}
+
+/* Track List Container */
+.sp-playlist-header {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(237, 234, 224, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+html[data-theme='light'] .sp-playlist-header {
+  color: rgba(27, 35, 56, 0.6);
+}
+
+.sp-tracks-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 140px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar */
+.sp-tracks-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sp-tracks-scroll::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+.sp-tracks-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.3);
+  border-radius: 4px;
+}
+.sp-tracks-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C9A24B;
+}
+
+/* Track Item Chip */
+.sp-track-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 75, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(237, 234, 224, 0.8);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.sp-track-item:hover {
+  background: rgba(201, 162, 75, 0.12);
+  border-color: rgba(201, 162, 75, 0.4);
+  color: #EDEAE0;
+}
+
+.sp-track-item.active {
+  background: rgba(201, 162, 75, 0.2);
+  border-color: #C9A24B;
+  color: #C9A24B;
+}
+
+html[data-theme='light'] .sp-track-item {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1B2338;
+}
+
+html[data-theme='light'] .sp-track-item:hover {
+  background: rgba(176, 141, 62, 0.15);
+}
+
+.sp-track-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #222;
+}
+
+.sp-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-track-title {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-track-artist {
+  font-size: 10px;
+  color: rgba(237, 234, 224, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-theme='light'] .sp-track-artist {
+  color: rgba(27, 35, 56, 0.55);
+}
+
+/* Floating Toggle Button */
+#spotify-toggle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(11, 15, 26, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C9A24B;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(201, 162, 75, 0.2);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+#spotify-toggle-btn:hover {
+  transform: scale(1.1);
+  border-color: #C9A24B;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(201, 162, 75, 0.35);
+}
+
+html[data-theme='light'] #spotify-toggle-btn {
+  background: rgba(247, 244, 236, 0.97);
+  border-color: rgba(176, 141, 62, 0.4);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  #spotify-player-root {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  #spotify-player-card {
+    width: calc(100vw - 32px);
+    padding: 14px;
+  }
+
+  .sp-embed-iframe {
+    height: 152px;
+  }
+}
+
+/* ── Now Playing Card ────────────────────────────────────────────────────────── */
+.sp-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sp-album-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(201, 162, 75, 0.25), rgba(11, 15, 26, 0.9));
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-music-icon-badge {
+  font-size: 22px;
+  color: #C9A24B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-track-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(201, 162, 75, 0.15);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  color: #C9A24B;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-wave-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.sp-wave span {
+  display: block;
+  width: 3px;
+  background: #1ed760;
+  border-radius: 2px;
+  animation: sp-wave-anim 0.8s ease-in-out infinite alternate;
+}
+.sp-wave span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+.sp-wave span:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+.sp-wave span:nth-child(3) { height: 18px; animation-delay: 0.2s; }
+.sp-wave span:nth-child(4) { height: 10px; animation-delay: 0.15s; }
+.sp-wave span:nth-child(5) { height: 6px;  animation-delay: 0.05s; }
+
+@keyframes sp-wave-anim {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.3); }
+}
+
+.sp-track-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-now-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #EDEAE0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-now-artist {
+  font-size: 10px;
+  color: rgba(237, 234, 224, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+html[data-theme='light'] .sp-now-title  { color: #1B2338; }
+html[data-theme='light'] .sp-now-artist { color: rgba(27,35,56,0.6); }
+
+/* ── Progress Bar ────────────────────────────────────────────────────────────── */
+.sp-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sp-time {
+  font-size: 9px;
+  color: rgba(237, 234, 224, 0.5);
+  min-width: 26px;
+  text-align: center;
+}
+
+.sp-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C9A24B, #e8d190);
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.4s linear;
+}
+
+.sp-progress-bar:hover .sp-progress-fill {
+  background: linear-gradient(90deg, #1ed760, #5af587);
+}
+
+/* ── Player Controls ─────────────────────────────────────────────────────────── */
+.sp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sp-ctrl-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,162,75,0.2);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(237,234,224,0.8);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sp-ctrl-btn:hover {
+  background: rgba(201,162,75,0.2);
+  border-color: #C9A24B;
+  color: #C9A24B;
+  transform: scale(1.08);
+}
+
+.sp-play-btn {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #C9A24B, #8C7031);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(201,162,75,0.4);
+}
+
+.sp-play-btn:hover {
+  background: linear-gradient(135deg, #e8d190, #C9A24B);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(201,162,75,0.55);
+}
+
+.sp-yt-btn {
+  background: rgba(255,0,0,0.12);
+  border-color: rgba(255,0,0,0.25);
+  color: #ff6b6b;
+}
+
+.sp-yt-btn:hover {
+  background: rgba(255,0,0,0.25);
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
